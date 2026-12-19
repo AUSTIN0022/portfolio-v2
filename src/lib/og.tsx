@@ -206,8 +206,9 @@ export async function caseCard(id: LabProject['id']) {
 export function caseMeta(id: LabProject['id']): Metadata {
   const p = PROJECTS.find((x) => x.id === id)!
   const description = p.summary
+  const name = p.formerly ? `${p.name} (formerly ${p.formerly})` : p.name
   return {
-    title: `${p.name} — case study`,
+    title: `${name} — case study`,
     description,
     openGraph: { title: `${p.name} — Austin Makasare`, description, url: p.href!, type: 'article' },
     twitter: { card: 'summary_large_image', title: `${p.name} — Austin Makasare`, description },

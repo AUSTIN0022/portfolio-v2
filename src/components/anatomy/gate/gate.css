@@ -115,7 +115,7 @@
   transition: max-height 0.5s var(--ease-out);
 }
 .gate-steps li[data-active] p {
-  max-height: 9em;
+  max-height: 16em;
 }
 @media (max-width: 860px) {
   .gate-track {

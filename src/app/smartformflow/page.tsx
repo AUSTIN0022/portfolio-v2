@@ -13,7 +13,8 @@ export default function SmartFormFlowLab() {
       id="smartformflow"
       meta={[
         { k: 'Role', v: 'Architecture, backend, infra & product calls' },
-        { k: 'Team', v: 'Two people, one live paying client' },
+        { k: 'Built', v: 'Alone, for a paying client · Mar – Jul 2026' },
+        { k: 'Includes', v: '10 field types · role-based workspaces · HMAC-verified Razorpay · 5 BullMQ workers · QR-verified certificates · two-phase migrations with no data lost' },
         { k: 'Runs on', v: 'One VPS · 5-container Docker Compose · GitHub Actions → GHCR' },
       ]}
       notes={[

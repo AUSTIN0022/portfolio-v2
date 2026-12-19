@@ -3,7 +3,7 @@
 An editorial redesign of [austinmakasare.site](https://austinmakasare.site): a magazine-style landing page and three case studies, each with a scroll-driven architecture film that follows one request through the system.
 
 - `/` — landing: who, impact, selected work, experience, about, toolkit, contact
-- `/quizbuzz` — real-time quiz platform (WebSockets, BullMQ, auto-scaling AWS)
+- `/quizbuzz` — Qaselo, formerly QuizBuzz: live proctored exam platform (WebSockets, BullMQ, auto-scaling AWS)
 - `/smartformflow` — multi-tenant event SaaS (dedup, BYOK payments, async workers)
 - `/prsentinel` — AI pull-request reviewer (agent waves, commit-keyed cache)
 

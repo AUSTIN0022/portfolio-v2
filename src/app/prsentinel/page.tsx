@@ -14,6 +14,7 @@ export default function PrSentinelLab() {
       id="prsentinel"
       meta={[
         { k: 'Role', v: 'Solo — backend, agents and dashboard' },
+        { k: 'Status', v: 'Parked — review quality was not good enough' },
         { k: 'Runs as', v: 'GitHub App · Express API + BullMQ worker · Next.js 16 dashboard' },
         { k: 'Models', v: 'Vercel AI SDK via OpenRouter — a model tier per agent' },
       ]}
@@ -27,7 +28,7 @@ export default function PrSentinelLab() {
         {
           k: 'tools',
           n: '12',
-          cap: 'permission-scoped tools — each agent may only call the ones its role needs.',
+          cap: 'scoped, read-only tools — each agent may only call the ones its role needs.',
         },
         {
           k: 'cache',
@@ -36,7 +37,7 @@ export default function PrSentinelLab() {
         },
         {
           k: 'tests',
-          n: '7 → 68',
+          n: '7 → 72',
           cap: 'tests, with webhooks verified by HMAC and tokens encrypted with AES-256-GCM.',
         },
       ]}

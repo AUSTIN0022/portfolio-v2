@@ -86,7 +86,7 @@ export type Journey = {
 }
 
 export const QUIZBUZZ_JOURNEY: Journey = {
-  name: 'QuizBuzz',
+  name: 'Qaselo',
   traceId: 'req_7f3a2c',
   nodes: [
     { id: 'org', label: 'Organization', sub: 'tenant · host', x: 1100, y: 200, kind: 'tile', icon: LuBuilding2, appear: 0 },
@@ -98,7 +98,7 @@ export const QUIZBUZZ_JOURNEY: Journey = {
     { id: 'liveq', label: 'Live questions', sub: 'synchronised delivery', x: 1020, y: 1200, kind: 'tile', icon: LuRadio, appear: 2 },
     { id: 'redis', label: 'Redis', sub: 'live state · pub/sub', x: 1500, y: 1580, kind: 'tile', icon: LuZap, appear: 2 },
     { id: 'submission', label: 'Submission', sub: 'locked · idempotent', x: 1980, y: 1440, kind: 'tile', icon: LuSend, appear: 3 },
-    { id: 'bullmq', label: 'BullMQ', sub: '6 queues', x: 1980, y: 1820, kind: 'hub', icon: LuListOrdered, appear: 3 },
+    { id: 'bullmq', label: 'BullMQ', sub: '15+ workers', x: 1980, y: 1820, kind: 'hub', icon: LuListOrdered, appear: 3 },
     { id: 'worker', label: 'Worker', sub: 'evaluation · certs', x: 1500, y: 2160, kind: 'hub', icon: LuCog, appear: 3 },
     { id: 'postgres', label: 'PostgreSQL', sub: 'durable store', x: 1020, y: 2160, kind: 'tile', icon: LuDatabase, appear: 4 },
     { id: 'leaderboard', label: 'Leaderboard', sub: 'live ranking', x: 1180, y: 2600, kind: 'tile', icon: LuMedal, appear: 5 },
@@ -232,7 +232,7 @@ export const SFF_JOURNEY: Journey = {
       key: 'fanout',
       index: '06',
       title: 'Certificates and messages, automatically',
-      subtitle: 'One worker fans out: a PDF certificate to S3, email and WhatsApp, and the analytics rollup.',
+      subtitle: 'The worker fans out: a PDF certificate to S3, email and WhatsApp, and the analytics rollup.',
       active: ['worker', 'certificate', 'email', 'whatsapp', 'analytics'],
     },
     {

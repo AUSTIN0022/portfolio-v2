@@ -1,5 +1,5 @@
 /**
- * Engineering decisions shown on the v2 case studies. QuizBuzz and
+ * Engineering decisions shown on the v2 case studies. Qaselo and
  * SmartFormFlow are condensed from the live case studies
  * (src/app/work/*); PR Sentinel from Backend/docs/DECISIONS.md in the
  * AUSTIN0022/PR-Sentinel repository (entry numbers kept in `ref`).
@@ -9,23 +9,41 @@ export type Decision = {
   title: string
   /** The one number or phrase a skimmer should leave with. */
   metric: string
-  status: 'shipped' | 'designed'
+  status: 'shipped' | 'designed' | 'rolling out'
   problem: string
   approach: string
   outcome: string
   ref?: string
 }
 
-// QuizBuzz: from Project-related-docs/Quizbuzz (incident log, decision map,
+// Qaselo (formerly QuizBuzz): from Project-related-docs/Quizbuzz (incident log, decision map,
 // ARCHITECTURE.md). `ref` is the category shown on each card.
 export const QUIZBUZZ_DECISIONS: Decision[] = [
   {
-    title: 'Pay for 10,000 users only on contest day',
-    metric: '~70% lower infra cost',
+    title: 'The first 10,000 run crashed Postgres',
+    metric: '495 failed jobs → 0',
+    status: 'shipped',
+    ref: 'Production bug',
+    problem: 'On 26 Nov 2026 the first 10,000-candidate load test crashed the database (RDS db.t4g.micro) at time-up: a snapshot job collided with 10,000 auto-submits, with queue concurrency at 20 against a pool of 4. 495 evaluation jobs failed.',
+    approach: 'Matched queue concurrency to the pool, allowed a 30 s wait for a connection and 8 retries per job, and made the snapshot skip attempts already submitted.',
+    outcome: 'The re-run passed on the same database with 0 failed jobs — but it still hit 94% CPU at time-up, so there is no headroom at that size.',
+  },
+  {
+    title: 'From a 1,323 peak to a 10,000 load test',
+    metric: '10,000 · 28 Nov 2026',
+    status: 'shipped',
+    ref: 'Scale',
+    problem: 'The first attempt, in June 2026, peaked at 1,323: about 500 sockets a server on a 512 MB heap. Then 2,340 for 28 minutes (14 Sep), an 800 rehearsal (31 Oct: answer p95 490 ms, join p95 6.5 s), and after moving from t3.medium to Graviton t4g.medium (12–13 Nov), 5,000 on 2 instances (26 Nov: answer p95 22 ms, join p95 165 ms).',
+    approach: 'A k6 load test on production with 10,000 simulated candidates in one room, on 4 t4g.medium instances, about 2,550 sockets each.',
+    outcome: '100% connected, 0 server-side drops, about 1M answers saved (p95 74 ms, p99 220 ms), join p50 21 / p95 277 / p99 706 ms, 494 of 494 reconnects, 0 failed jobs; submits drained in about 6 minutes and scoring took about 10.',
+  },
+  {
+    title: 'Pay for 10,000-candidate capacity only on contest day',
+    metric: '~80% lower idle cost',
     status: 'shipped',
     ref: 'Architecture',
     problem: 'Contests are scheduled, short and spiky. Running a load balancer, an auto-scaling fleet and a Redis cluster all month for a few hours of peak would be paying for idle capacity.',
-    approach: 'One Terraform variable switches modes. Idle is a single EC2 with Redis in Docker; live adds an ALB, an auto-scaling group and an ElastiCache primary + replica — created by go-live and torn down by go-idle.',
+    approach: 'One Terraform variable switches modes. Idle is a single EC2 with Redis in Docker; live adds an ALB, an auto-scaling group of Graviton t4g.medium instances and an ElastiCache primary + replica — created by go-live and torn down by go-idle.',
     outcome: 'The peak is known before it arrives, so capacity can be decided in advance instead of chased.',
   },
   {
@@ -39,11 +57,11 @@ export const QUIZBUZZ_DECISIONS: Decision[] = [
   },
   {
     title: 'Scoring moved off the request path',
-    metric: '< 100 ms API at peak',
+    metric: '74 ms p95 answer save',
     status: 'shipped',
     ref: 'Scale',
     problem: 'Scoring answers, ranking a leaderboard and scoring proctoring inline would make every submit as slow as the slowest of them, exactly when everyone submits together.',
-    approach: 'A submit only enqueues a BullMQ job. Separate workers score answers (concurrency 50), aggregate proctoring (30), and trigger the leaderboard once every submission is evaluated.',
+    approach: 'Nothing is written to the database on the live answer path, and a submit only enqueues a BullMQ job. Separate workers score answers, aggregate proctoring and trigger the leaderboard once every submission is evaluated.',
     outcome: 'The request path records intent; everything heavy happens behind a queue.',
   },
   {
@@ -54,6 +72,24 @@ export const QUIZBUZZ_DECISIONS: Decision[] = [
     problem: 'A reconnect, a retry and the contest-end auto-submit can all try to submit the same participant at once — possibly on different instances.',
     approach: 'A Redis SET NX lock per participant (10 s TTL) guards submission; only the holder writes and enqueues scoring. A 5 s lock does the same for the question fetch.',
     outcome: 'When work can arrive twice, make the second arrival a no-op.',
+  },
+  {
+    title: 'A payment webhook can arrive twice, or not at all',
+    metric: 'hourly reconciliation',
+    status: 'shipped',
+    ref: 'Data integrity',
+    problem: 'Razorpay retries webhooks, and one can also be missed, so trusting a single delivery either double-records a payment or loses it. Cards, UPI AutoPay and eMandate all report this way.',
+    approach: 'Verify the signature, deduplicate on the event id, and reconcile against Razorpay every hour.',
+    outcome: 'A replay changes nothing, and reconciliation catches what never arrived.',
+  },
+  {
+    title: 'AI question generation that checks the bank first',
+    metric: '≤ 3 parallel batches',
+    status: 'rolling out',
+    ref: 'AI',
+    problem: 'Generating every question from a model costs credits and repeats what the question bank already holds.',
+    approach: 'Search the bank before generating, validate output with Zod and self-repair it, run at most 3 batches in parallel, meter credits, and send everything through human review.',
+    outcome: 'Built and tested; rolling out, not live yet.',
   },
   {
     title: 'Heap exhaustion at 500 sockets an instance',

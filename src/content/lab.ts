@@ -49,9 +49,9 @@ export const LINKS = {
 }
 
 export const IMPACT = [
-  { n: '10,000+', label: 'concurrent users on a real-time exam platform I architected' },
-  { n: '70%', label: 'lower infrastructure cost from a dual-mode, auto-scaling AWS design' },
-  { n: '6×', label: 'faster deploys — ~30 minutes down to under 5 with CI/CD' },
+  { n: '10,000', label: 'concurrent candidates in a production load test of Qaselo, with 0 server-side drops' },
+  { n: '~80%', label: 'lower idle cost — about $46 a month against $206 always-on' },
+  { n: '2×', label: 'faster releases — push to live cut from about 20 to about 10 minutes' },
   { n: '0', label: 'duplicate charges, with idempotent payment webhooks' },
 ]
 
@@ -59,6 +59,8 @@ export type LabProject = {
   id: 'quizbuzz' | 'smartformflow' | 'prsentinel'
   n: string
   name: string
+  /** An earlier product name, for the page title so old searches still match. */
+  formerly?: string
   kind: string
   years: string
   summary: string
@@ -74,17 +76,18 @@ export const PROJECTS: LabProject[] = [
   {
     id: 'quizbuzz',
     n: '01',
-    name: 'QuizBuzz',
+    name: 'Qaselo',
+    formerly: 'QuizBuzz',
     kind: 'Real-time · Multi-tenant · Infra',
-    years: '2024 – 2026',
+    years: '2025 – Present',
     summary:
-      'A multi-tenant platform for large, live, proctored quiz contests — payments, WebSockets, queues and auto-scaling infrastructure, built solo from the first diagram to the load test.',
+      'A multi-tenant SaaS for live, proctored exams and quiz contests — payments, WebSockets, queues and auto-scaling infrastructure, built as its sole engineer, from the first diagram to the load test.',
     outcomes: [
-      { n: '7,500', label: 'concurrent sockets, load-tested' },
-      { n: '$37', label: 'a month at idle' },
-      { n: '< 100 ms', label: 'API at peak' },
+      { n: '10,000', label: 'concurrent, load-tested' },
+      { n: '74 ms', label: 'p95 answer save' },
+      { n: '$46', label: 'a month at idle' },
     ],
-    stack: ['Node.js', 'TypeScript', 'Socket.IO', 'BullMQ', 'Redis', 'PostgreSQL', 'AWS', 'Terraform', 'k6'],
+    stack: ['Node.js', 'TypeScript', 'Socket.IO', 'BullMQ', 'Redis', 'PostgreSQL', 'AWS', 'Terraform', 'k6', 'Next.js', 'Razorpay'],
     href: '/quizbuzz',
     cta: 'Read the case study',
   },
@@ -92,14 +95,14 @@ export const PROJECTS: LabProject[] = [
     id: 'prsentinel',
     n: '02',
     name: 'PR Sentinel',
-    kind: 'AI agents · GitHub App · In progress',
+    kind: 'AI agents · GitHub App · Parked',
     years: '2026',
     summary:
-      'An AI pull-request reviewer, running as a GitHub App. A verified webhook lands on a BullMQ queue; an orchestrator plans the review, runs specialised agents in two parallel waves with 12 permission-scoped tools, filters false positives in a reflection pass, and posts line comments back to the PR.',
+      'An AI pull-request reviewer, built as a GitHub App: a planner runs specialised agents in two parallel waves with 12 scoped, read-only tools, a reflection pass filters false positives, and line comments go back to the PR. Parked: review quality wasn’t good enough.',
     outcomes: [
       { n: '11', label: 'specialised agents, in parallel waves' },
       { n: '12×', label: 'fewer GitHub API calls per review' },
-      { n: '7 → 68', label: 'tests' },
+      { n: '7 → 72', label: 'tests' },
     ],
     stack: ['Node.js', 'TypeScript', 'Express', 'BullMQ', 'Redis', 'PostgreSQL', 'Prisma', 'Next.js', 'Vercel AI SDK'],
     href: '/prsentinel',
@@ -111,9 +114,9 @@ export const PROJECTS: LabProject[] = [
     n: '03',
     name: 'SmartFormFlow',
     kind: 'SaaS · Payments · Async',
-    years: '2025 – 2026',
+    years: 'Mar – Jul 2026',
     summary:
-      'A multi-tenant event platform that replaced paper, spreadsheets and manual payments for a client — registrations, verified payments, certificates and reminders, run by background workers.',
+      'A multi-tenant event platform, built solo for a paying client, that replaced paper, spreadsheets and manual payments — registrations, verified payments, certificates and reminders, run by background workers.',
     outcomes: [
       { n: '−35%', label: 'manual reconciliation' },
       { n: '−40%', label: 'organiser follow-up' },
@@ -132,11 +135,11 @@ export const EXPERIENCE = [
     where: 'Nashik, India · Hybrid',
     when: 'Jan 2025 — Present',
     points: [
-      { k: '10,000+', t: 'concurrent users on a real-time examination platform, across two major versions — Socket.IO with a Redis pub/sub adapter behind ALB sticky sessions.' },
-      { k: '−70%', t: 'infrastructure cost: a ~$37/month idle mode that auto-scales into a full load-balanced cluster within 10 minutes of a live contest.' },
-      { k: 'hours → min', t: 'to investigate payment and subscription issues, with a multi-tenant SaaS and a central operations dashboard.' },
-      { k: '0', t: 'duplicate charges — idempotent Razorpay webhooks for every payment and payout, and BullMQ workers issuing certificates to 10,000+ participants.' },
-      { k: '6×', t: 'faster deploys (~30 → < 5 min) with GitHub Actions, Docker, ECR and EC2, plus CloudWatch / SNS alerting.' },
+      { k: '10,000', t: 'concurrent candidates in a production load test of Qaselo, a live exam platform I build as its sole engineer — Socket.IO with a Redis adapter behind ALB sticky sessions.' },
+      { k: '~80%', t: 'lower idle cost: about $46 a month against $206 always-on, with a go-live that takes about 10 minutes from one Terraform switch.' },
+      { k: 'hours → min', t: 'to investigate payment and subscription issues, with a Next.js ops console; also the learner portal, gradebook and certificates.' },
+      { k: '0', t: 'duplicate charges — signature-verified Razorpay webhooks, deduplicated by event id and reconciled hourly.' },
+      { k: '~10 min', t: 'push to live, down from about 20, after cutting the CI image from 4.7 GB to 508 MB.' },
     ],
   },
 ]

@@ -19,13 +19,13 @@ const INFO = [
   '  roles · India, remote-ready',
   '',
   'WORK',
-  '  QuizBuzz      10,000+ live users',
-  '  PR Sentinel   AI reviewer, building',
+  '  Qaselo        10,000 load-tested',
+  '  PR Sentinel   AI reviewer, parked',
   '  SmartFormFlow 0 duplicate charges',
   '',
   'NOW',
-  '  Building PR Sentinel — parallel',
-  '  agent waves, commit-keyed cache',
+  '  Building Qaselo — live, proctored',
+  '  exams on auto-scaling AWS',
 ]
 
 const pad = (s: string, n: number) => (s.length >= n ? s.slice(0, n) : s + ' '.repeat(n - s.length))

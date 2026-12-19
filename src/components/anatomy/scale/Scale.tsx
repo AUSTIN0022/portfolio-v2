@@ -7,7 +7,7 @@ import { baseArt, dialArt, needleOf } from '../shared'
 import { AnatomySection, sayIn } from '../scroll'
 import { Controls, useDriver, useHoverLoop } from '../driver'
 import { sfx } from '../sound'
-import { BAYS, PEAK, poseAt, readoutOf, stepAt, STEPS, type Pose } from './model'
+import { BAYS, PEAK, poseAt, readoutOf, socketsOn, stepAt, STEPS, type Pose } from './model'
 import {
   BACK_ART, BASE, BASE_H, BOX_ART, CABLES, FOOT_H, HEIGHT, INSTANCES, KNOB_ART, KNOB_TRAVEL, LB_ART, P, PARTICIPANTS, PULL, RAILS, SERVERS, WIDTH,
   along, loadFill, move,
@@ -16,17 +16,19 @@ import '../iso/iso.css'
 import '../gate/gate.css'
 
 const LABEL =
-  'Eight blade servers stand in a row of bays, with a load balancer in front of them cabled along the floor to every bay. Between contests only the first server is in; the rest are pulled out. A go-live switch is thrown and the other seven slide in. When the contest starts the load balancer’s display counts the connections, requests run down the cables to each server in turn, and every server shows how many connections it holds and fills its load window. When it ends, the switch goes back and the servers slide out again.'
+  'Four blade servers stand in a row of bays, with a load balancer in front of them cabled along the floor to every bay. Between contests only the first server is in; the rest are pulled out. A go-live switch is thrown and the other three slide in. When the contest starts the load balancer’s display counts the connections, requests run down the cables to each server in turn, and every server shows how many connections it holds and fills its load window. When it ends, the switch goes back and the servers slide out again.'
 
 type Phase = 'idle' | 'warm' | 'live' | 'down'
 const phaseOf = (u: number): Phase => (u < 0.12 || u >= 0.995 ? 'idle' : u < 0.415 ? 'warm' : u < 0.84 ? 'live' : 'down')
 const isLive = (p: Pose, i: number) => p.racked[i] > 0.98
 const liveOf = (p: Pose) => p.racked.filter((r) => r > 0.98).length
 const pullOf = (p: Pose, i: number) => PULL * (1 - p.racked[i])
-const shareOf = (p: Pose, i: number) => (isLive(p, i) ? Math.round(p.crowd / Math.max(1, liveOf(p))) : null)
+const shareOf = (p: Pose, i: number) => (isLive(p, i) ? socketsOn(p.crowd, Math.max(1, liveOf(p))) : null)
+/** Sockets that fill a server's load window (a drawing scale, not a measured limit). */
+const FULL = 3400
 const levelOf = (p: Pose, i: number) => {
   const n = shareOf(p, i)
-  return n === null ? 'off' : n / 1250 < 0.7 ? 'ok' : 'hot'
+  return n === null ? 'off' : n / FULL < 0.7 ? 'ok' : 'hot'
 }
 const orderOf = (p: Pose) =>
   SERVERS.map((s, i) => ({ i, k: depthOf([s.centre[0], s.centre[1] + pullOf(p, i), s.centre[2]], P) }))
@@ -81,7 +83,7 @@ export function ScaleFigure({
       const n = shareOf(p, i)
       setA(`server${i}`, 'transform', move([0, dy, 0]))
       setA(`server${i}`, 'data-level', levelOf(p, i))
-      setA(`fill${i}`, 'd', loadFill(i, n === null ? 0 : n / 1250, dy))
+      setA(`fill${i}`, 'd', loadFill(i, n === null ? 0 : n / FULL, dy))
       setT(`count${i}`, n === null ? '' : fmt(n))
       setA(`cable${i}`, 'data-live', isLive(p, i) ? 'true' : 'false')
       setA(`port${i}`, 'data-live', isLive(p, i) ? 'true' : 'false')
@@ -99,7 +101,7 @@ export function ScaleFigure({
     }
     setA('knob', 'transform', move([KNOB_TRAVEL * p.switch, 0, 0]))
     setA('needleCrowd', 'd', needleOf(PARTICIPANTS, PARTICIPANTS.from + (p.crowd / PEAK) * PARTICIPANTS.span, P))
-    setA('needleCount', 'd', needleOf(INSTANCES, INSTANCES.from + ((Math.max(1, liveOf(p)) - 1) / 7) * INSTANCES.span, P))
+    setA('needleCount', 'd', needleOf(INSTANCES, INSTANCES.from + ((Math.max(1, liveOf(p)) - 1) / (BAYS - 1)) * INSTANCES.span, P))
     sayIn(root.current, readoutOf(u))
     const s = stepAt(u)
     if (s !== step.current) {
@@ -211,7 +213,7 @@ export function ScaleFigure({
               <Line d={s.port} tone="mid" />
               <Line d={s.topVents} tone="faint" />
               <Solid paths={s.handle} tone="mid" />
-              <path ref={bind(`fill${i}`)} className="scale-fill" d={loadFill(i, n === null ? 0 : n / 1250, 0)} />
+              <path ref={bind(`fill${i}`)} className="scale-fill" d={loadFill(i, n === null ? 0 : n / FULL, 0)} />
               <circle className="scale-led" cx={s.led[0]} cy={s.led[1]} r={0.9} />
               <text ref={bind(`count${i}`)} className="scale-count" transform={s.text} fontSize={4.4} textAnchor="middle">
                 {n === null ? '' : fmt(n)}
@@ -260,7 +262,7 @@ export function ScaleFigure({
       {dialArt(PARTICIPANTS, P)}
       <path ref={bind('needleCrowd')} className="iso-line gate-needle" data-tone="lit" d={needleOf(PARTICIPANTS, PARTICIPANTS.from + (p0.crowd / PEAK) * PARTICIPANTS.span, P)} />
       {dialArt(INSTANCES, P)}
-      <path ref={bind('needleCount')} className="iso-line gate-needle" data-tone="hi" d={needleOf(INSTANCES, INSTANCES.from + ((Math.max(1, liveOf(p0)) - 1) / 7) * INSTANCES.span, P)} />
+      <path ref={bind('needleCount')} className="iso-line gate-needle" data-tone="hi" d={needleOf(INSTANCES, INSTANCES.from + ((Math.max(1, liveOf(p0)) - 1) / (BAYS - 1)) * INSTANCES.span, P)} />
     </IsoFigure>
   )
 
@@ -274,7 +276,7 @@ export function ScaleFigure({
     <div ref={root} className="iso gate">
       <Plate
         fig="Fig 1"
-        title="One switch, eight servers"
+        title="One switch, four servers"
         hint="Scroll, or use the buttons"
         readout={readoutOf(still)}
         keys={[
@@ -301,8 +303,8 @@ export function ScaleSection() {
   return (
     <AnatomySection
       kicker="Anatomy · auto-scaling"
-      title="One switch, eight servers"
-      label="How QuizBuzz scales for a contest"
+      title="One switch, four servers"
+      label="How Qaselo scales for a contest"
       steps={STEPS}
       figure={(track, onStep) => <ScaleFigure track={track} onStep={onStep} />}
     />

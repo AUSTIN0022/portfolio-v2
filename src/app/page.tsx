@@ -24,7 +24,7 @@ import { nowData } from '@/content/now'
 
 /* Each project has its own bench: the rack, the review gantry, the lockbox. */
 const FIGURES: Record<LabProject['id'], { fig: React.ReactNode; cap: string }> = {
-  quizbuzz: { fig: <ScaleFigure still={0.6} bare />, cap: '8 servers, 7,500 sockets' },
+  quizbuzz: { fig: <ScaleFigure still={0.6} bare />, cap: '4 servers, 10,000 load test' },
   prsentinel: { fig: <ReviewFigure still={0.3} bare />, cap: 'wave 1 of 2' },
   smartformflow: { fig: <GateFigure still={0.5} bare />, cap: 'recorded once' },
 }
@@ -113,8 +113,8 @@ export default function Home() {
             <span className="cover-scroll-line" aria-hidden />
             Scroll
           </a>
-          <Link href="/prsentinel" className="cover-now" onClick={() => settleNext('prsentinel')}>
-            <span className="cover-dot" /> Now building <strong>PR Sentinel</strong> — an AI pull-request reviewer{' '}
+          <Link href="/quizbuzz" className="cover-now" onClick={() => settleNext('quizbuzz')}>
+            <span className="cover-dot" /> Now building <strong>Qaselo</strong> — live, proctored exams{' '}
             <span aria-hidden>→</span>
           </Link>
         </div>

@@ -4,6 +4,7 @@ import { useMemo, useRef, useState } from 'react'
 import type { Decision } from '@/content/decisions'
 
 const CARD_W = 340
+const STATUS: Record<Decision['status'], string> = { shipped: 'Shipped', designed: 'Designed', 'rolling out': 'Rolling out' }
 
 /**
  * The decisions as a list, in the manner of an awards index: number, call,
@@ -100,7 +101,7 @@ export function Decisions({ items, name }: { items: Decision[]; name: string }) 
                   <strong className="dt-title">{it.title}</strong>
                   <span className="dt-area">
                     {it.ref}
-                    {it.status === 'designed' && <em>Designed</em>}
+                    {it.status !== 'shipped' && <em>{STATUS[it.status]}</em>}
                   </span>
                   <span className="dt-metric">{it.metric}</span>
                   <span className="dt-plus" aria-hidden />
@@ -138,7 +139,7 @@ export function Decisions({ items, name }: { items: Decision[]; name: string }) 
             <p className="dt-card-meta">
               <span>{String((hot ?? 0) + 1).padStart(2, '0')}</span>
               {d.ref && <span>{d.ref}</span>}
-              <span>{d.status === 'shipped' ? 'Shipped' : 'Designed'}</span>
+              <span>{STATUS[d.status]}</span>
             </p>
             <p className="dt-card-metric">{d.metric}</p>
             <p className="dt-card-problem">{d.problem}</p>

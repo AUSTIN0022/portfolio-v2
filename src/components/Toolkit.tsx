@@ -4,7 +4,7 @@ import { useState } from 'react'
 import { PROJECTS, STACK } from '@/content/lab'
 import { LiquidText } from './LiquidText'
 
-const SHORT: Record<string, string> = { quizbuzz: 'QB', smartformflow: 'SFF', prsentinel: 'PRS' }
+const SHORT: Record<string, string> = { quizbuzz: 'QS', smartformflow: 'SFF', prsentinel: 'PRS' }
 
 /** Which shipped projects list this tool in their stack ("AWS — EC2…" matches "AWS"). */
 function usedIn(name: string) {

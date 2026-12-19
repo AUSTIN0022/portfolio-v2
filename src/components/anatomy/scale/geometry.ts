@@ -3,7 +3,7 @@ import { frontText, type DialSpec } from '../shared'
 import { BAYS } from './model'
 
 /*
- * Eight blade servers stand in a row of bays against a back plate; the ones
+ * Four blade servers stand in a row of bays against a back plate; the ones
  * that are off are pulled forward on their rails. In front of them sits the
  * load balancer, cabled along the floor to every bay: its face shows the
  * live connections, and requests run down the cables to the servers.
@@ -18,7 +18,7 @@ export const BASE: Plan = { x: -150, y: -74, w: 316, d: 180, r: 10 }
 export const BASE_H = 9
 export const FOOT_H = 5
 
-const PITCH = 24
+const PITCH = 52
 const SW = 18
 const SD = 44
 const SZ = 2
@@ -26,7 +26,7 @@ const SH = 30
 const STOP = SZ + SH
 const FRONT = -2
 export const PULL = 38
-const BAY_X = (i: number) => -112 + i * PITCH
+const BAY_X = (i: number) => -106 + i * PITCH
 const BACK: Plan = { x: -120, y: -58, w: 204, d: 6, r: 1.5 }
 
 /* load balancer, at the front */
@@ -34,14 +34,14 @@ const LB: Plan = { x: -74, y: 54, w: 92, d: 26, r: 3 }
 const LB_Z = 2
 const LB_H = 16
 const LB_FRONT = LB.y + LB.d
-const lbPortX = (i: number) => LB.x + 10 + i * 10.4
+const lbPortX = (i: number) => LB.x + 10 + i * 24
 
 const BOX: Plan = { x: 100, y: 34, w: 44, d: 26, r: 3 }
 const SLOT_Y = BOX.y + 13
 const KNOB_X = 109
 export const KNOB_TRAVEL = 22
 export const PARTICIPANTS: DialSpec = { x: 122, y: -46, r: 15, z: 3, h: 8, count: 15, every: 2, span: (Math.PI * 3) / 2, from: -Math.PI * 0.75 }
-export const INSTANCES: DialSpec = { x: 122, y: -6, r: 15, z: 3, h: 8, count: 7, every: 1, span: (Math.PI * 3) / 2, from: -Math.PI * 0.75 }
+export const INSTANCES: DialSpec = { x: 122, y: -6, r: 15, z: 3, h: 8, count: BAYS - 1, every: 1, span: (Math.PI * 3) / 2, from: -Math.PI * 0.75 }
 
 function fit(points: Point3[]): Projection {
   const unit: Projection = { origin: [0, 0], scale: 1, azimuth: AZIMUTH }

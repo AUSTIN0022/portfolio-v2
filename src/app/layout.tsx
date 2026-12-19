@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     template: '%s · Austin Makasare',
   },
   description:
-    'Backend-focused full-stack engineer: real-time systems for 10,000+ concurrent users, async pipelines, and auto-scaling AWS infrastructure. Case studies: QuizBuzz, SmartFormFlow, PR Sentinel.',
+    'Backend-focused full-stack engineer: a live exam platform load-tested at 10,000 concurrent candidates, async pipelines, and auto-scaling AWS infrastructure. Case studies: Qaselo (formerly QuizBuzz), SmartFormFlow, PR Sentinel.',
   // v2 is a public test of a redesign; keep it out of search so it doesn't
   // compete with austinmakasare.site. Flip to index once it replaces v1.
   robots: { index: false, follow: false },
@@ -36,7 +36,7 @@ export const metadata: Metadata = {
     siteName: 'Austin Makasare',
     title: 'Austin Makasare — Backend-focused Full-Stack Engineer',
     description:
-      'Real-time systems for 10,000+ concurrent users, async pipelines and auto-scaling AWS infrastructure. Case studies: QuizBuzz, PR Sentinel, SmartFormFlow.',
+      'A live exam platform load-tested at 10,000 concurrent candidates, async pipelines and auto-scaling AWS infrastructure. Case studies: Qaselo, PR Sentinel, SmartFormFlow.',
     url: '/',
   },
   twitter: { card: 'summary_large_image' },

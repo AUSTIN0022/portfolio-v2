@@ -120,7 +120,7 @@ export function LabFooter() {
     <footer className="lab-foot">
       <DotName text="AUSTIN" />
       <div className="lab-foot-row">
-        <span>© 2026 Austin Makasare</span>
+        <span>© Austin Makasare</span>
         <span>
           <Link href="/status">Status</Link> · <Link href="/colophon">Colophon &amp; changelog</Link> · try{' '}
           <code>curl {SITE_HOST}</code>

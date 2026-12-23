@@ -1,12 +1,13 @@
 'use client'
 
+import { nowData } from '@/content/now'
 import { useEffect, useRef } from 'react'
 import Link from 'next/link'
 import { LINKS } from '@/content/lab'
 import { LiquidText, settleNext } from './LiquidText'
 
 const LINES = [
-  { id: 'quizbuzz', name: 'Qaselo', t: 'Ten thousand people sit one exam' },
+  { id: 'quizbuzz', name: 'Qaselo', t: 'Load-tested for ten thousand at once' },
   { id: 'prsentinel', name: 'PR Sentinel', t: 'Eleven agents read your pull request' },
   { id: 'smartformflow', name: 'SmartFormFlow', t: 'A payment, recorded exactly once' },
 ]
@@ -87,7 +88,7 @@ export function Cover() {
             Résumé
           </a>
         </div>
-        <p className="cover-open">Open to SDE-1 full-stack and backend roles. India, remote-ready.</p>
+        <p className="cover-open">{nowData.open}. India, remote-ready.</p>
       </div>
     </section>
   )

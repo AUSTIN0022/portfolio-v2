@@ -181,6 +181,8 @@ export function SystemJourney({ journey }: { journey: Journey }) {
       const S = cur.s * fit
       const cx = wide ? W * 0.68 : W * 0.5
       const cy = wide ? H * 0.5 : H * 0.36
+      // Nodes grow as the camera pulls back, so their labels stay about 12px.
+      cam.style.setProperty('--node', clamp(0.8 / S, 1, 1.75).toFixed(3))
       cam.setAttribute('transform', `translate(${cx} ${cy}) scale(${S}) translate(${-cur.x} ${-cur.y})`)
 
       const si = Math.round(stageF)
@@ -225,6 +227,7 @@ export function SystemJourney({ journey }: { journey: Journey }) {
       const local = clamp(cur.req - seg)
       const showPacket = stageF > 0.6
       packet.style.opacity = showPacket ? '1' : '0'
+      let chipY = 0
       if (showPacket) {
         const ed = reqEdges[seg]
         const path = pathEls.get(ed.key)!
@@ -238,9 +241,10 @@ export function SystemJourney({ journey }: { journey: Journey }) {
         const half = chip.offsetWidth / 2 + 12
         const sx = clamp(cx + (head.x - cur.x) * S, half, W - half)
         const sy = cy + (head.y - cur.y) * S
+        chipY = sy
         chip.style.transform = `translate(${sx}px, ${sy - 40}px) translateX(-50%)`
       }
-      chip.style.opacity = showPacket && cur.req > 0.02 && f < N - 1 ? '1' : '0'
+      chip.style.opacity = showPacket && cur.req > 0.02 && f < N - 1 && (wide || chipY < H * 0.62) ? '1' : '0'
 
       const h = Math.min(reqEdges.length, Math.floor(cur.req + 0.02))
       if (h !== lastHops) {
@@ -311,6 +315,7 @@ export function SystemJourney({ journey }: { journey: Journey }) {
               const Icon = n.icon
               return (
                 <g key={n.id} data-node={n.id} data-kind={n.kind} data-state="hidden" className="sj-node" transform={`translate(${n.x} ${n.y})`}>
+                  <g className="sj-node-size">
                   <g className="sj-node-body">
                     {n.kind === 'hub' ? (
                       <>
@@ -337,6 +342,7 @@ export function SystemJourney({ journey }: { journey: Journey }) {
                         </text>
                       </>
                     )}
+                  </g>
                   </g>
                 </g>
               )

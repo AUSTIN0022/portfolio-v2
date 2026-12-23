@@ -75,12 +75,11 @@ html:has(.lab) body {
   align-items: center;
   padding: 12px var(--lab-gutter);
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.02em;
   text-transform: uppercase;
   color: var(--lab-ink);
-  background: color-mix(in srgb, var(--lab-paper) 82%, transparent);
-  backdrop-filter: blur(10px) saturate(1.2);
+  background: var(--lab-paper);
   border-bottom: 1px solid var(--lab-rule);
 }
 .lab-bar-nav {
@@ -135,7 +134,7 @@ html:has(.lab) body {
 }
 .cover-meta dt {
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
   padding-top: 2px;
@@ -146,7 +145,7 @@ html:has(.lab) body {
 .voxel figcaption {
   margin-top: 10px;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--lab-mute);
 }
 .lab-dek em {
@@ -215,7 +214,7 @@ html:has(.lab) body {
 .lab-kicker {
   display: inline-block;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
   color: var(--lab-mute);
@@ -284,7 +283,7 @@ html:has(.lab) body {
   gap: 6px 14px;
   margin: 0;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
 }
@@ -356,7 +355,7 @@ html:has(.lab) body {
 }
 .exp-note {
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--lab-accent-ink) !important;
 }
 .exp-job header {
@@ -384,8 +383,7 @@ html:has(.lab) body {
 }
 .exp-when {
   font-family: var(--f-mono);
-  font-size: 11px;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--lab-mute);
 }
 .exp-job ul {
@@ -459,40 +457,6 @@ html:has(.lab) body {
   color: var(--lab-mute);
 }
 
-/* ── Capabilities ─────────────────────────────────────────── */
-.stack-title {
-  display: flex;
-  align-items: flex-end;
-  gap: 18px;
-}
-.seg.seg--sm {
-  padding: 2px;
-}
-.seg.seg--sm button {
-  padding: 3px 10px;
-  font-size: 10px;
-}
-.stack-used {
-  margin-left: 0.6em;
-  font-family: var(--f-mono);
-  font-weight: 400;
-  font-size: 10px;
-  letter-spacing: 0.02em;
-  color: var(--lab-accent-ink);
-  opacity: 0;
-  transform: translateX(-4px);
-  transition: opacity 0.25s, transform 0.35s var(--ease-out);
-}
-.stack-grid dd:hover .stack-used {
-  opacity: 1;
-  transform: none;
-}
-@media (hover: none) {
-  .stack-used {
-    opacity: 0.8;
-    transform: none;
-  }
-}
 .seg {
   display: inline-flex;
   padding: 3px;
@@ -505,7 +469,7 @@ html:has(.lab) body {
   padding: 5px 14px;
   border-radius: 999px;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   transition: background 0.3s, color 0.3s;
 }
@@ -517,47 +481,6 @@ html:has(.lab) body {
   outline: 2px solid var(--lab-accent);
   outline-offset: 2px;
 }
-.stack-mark {
-  display: inline-flex;
-  flex: none;
-  width: 0.95em;
-  height: 0.95em;
-  margin-right: 0.45em;
-  color: var(--lab-ink);
-  transition: color 0.5s var(--ease-out);
-}
-.stack-mark svg {
-  width: 100%;
-  height: 100%;
-}
-.stack-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 0;
-  border-top: 1px solid var(--lab-ink);
-}
-.stack-grid > div {
-  padding: clamp(10px, 2.2svh, 22px) 20px clamp(10px, 2.2svh, 22px) 0;
-  border-bottom: 1px solid var(--lab-rule);
-}
-.stack-grid dt {
-  margin-bottom: clamp(6px, 1.4svh, 12px);
-  font-family: var(--f-mono);
-  font-size: 11px;
-  text-transform: uppercase;
-  color: var(--lab-accent-ink);
-}
-.stack-grid dd {
-  display: flex;
-  align-items: center;
-  margin: 0 0 2px;
-  font-family: var(--f-cond);
-  font-weight: 700;
-  font-size: clamp(17px, min(1.5vw, 3.3svh), 26px);
-  line-height: 1.12;
-  text-transform: uppercase;
-}
-
 /* ── Currently (facts list) ───────────────────────────────── */
 .profile-facts {
   display: grid;
@@ -571,8 +494,7 @@ html:has(.lab) body {
 }
 .profile-facts dt {
   font-family: var(--f-mono);
-  font-size: 11px;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--lab-mute);
   padding-top: 2px;
 }
@@ -589,7 +511,7 @@ html:has(.lab) body {
   display: inline-block;
   margin-bottom: clamp(14px, 3svh, 28px);
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
   transition: color 0.2s;
@@ -635,7 +557,7 @@ html:has(.lab) body {
   border: 1px solid var(--lab-rule);
   border-radius: 999px;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
@@ -662,7 +584,7 @@ html:has(.lab) body {
   padding: 0 0 10px;
   border-bottom: 1px solid var(--lab-ink);
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
 }
@@ -689,7 +611,7 @@ html:has(.lab) body {
 }
 .dt-n {
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: var(--lab-accent-ink);
 }
 .dt-title {
@@ -710,7 +632,7 @@ html:has(.lab) body {
   flex-wrap: wrap;
   gap: 6px;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
 }
@@ -761,7 +683,7 @@ html:has(.lab) body {
 .dt-body dt {
   margin-bottom: 6px;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
 }
@@ -909,7 +831,7 @@ html:has(.lab) body {
 }
 .note-read {
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
 }
@@ -989,7 +911,7 @@ html:has(.lab) body {
   right: var(--lab-gutter);
   bottom: clamp(32px, 4vw, 56px);
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: #8d8a84;
   animation: lab-nudge 2.2s ease-in-out infinite;
@@ -1077,6 +999,9 @@ html:has(.lab) body {
 .sj-node {
   transition: opacity 0.8s var(--ease-out);
 }
+.sj-node-size {
+  transform: scale(var(--node, 1));
+}
 .sj-node-body {
   transform-box: fill-box;
   transform-origin: center;
@@ -1126,7 +1051,15 @@ html:has(.lab) body {
 .sj-node-sub {
   fill: #a19d95;
   font-family: var(--f-sans);
-  font-size: 14px;
+  font-size: 15px;
+}
+/* Lines pass behind a caption, not through it. */
+.sj-node-label,
+.sj-node-sub {
+  paint-order: stroke;
+  stroke: #0b0b0b;
+  stroke-width: 4px;
+  stroke-linejoin: round;
 }
 .sj-hub {
   fill: #2a2926;
@@ -1180,7 +1113,7 @@ html:has(.lab) body {
   border: 1px solid rgba(255, 79, 18, 0.45);
   backdrop-filter: blur(8px);
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   color: #fff;
   white-space: nowrap;
   pointer-events: none;
@@ -1208,7 +1141,7 @@ html:has(.lab) body {
   padding-bottom: 12px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: #8d8a84;
 }
@@ -1358,8 +1291,7 @@ html:has(.lab) body {
   gap: 10px;
   margin: clamp(12px, 2.4svh, 22px) 0 0;
   font-family: var(--f-mono);
-  font-size: 11px;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--lab-mute);
 }
 .rc {
@@ -1653,8 +1585,7 @@ html:has(.lab) body {
   padding-top: 14px;
   border-top: 1px solid var(--lab-rule);
   font-family: var(--f-mono);
-  font-size: 11px;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--lab-mute);
 }
 .lab-foot-row a:hover {
@@ -1749,12 +1680,7 @@ html:has(.lab) body {
     border-left: 0;
     border-top: 1px solid var(--lab-rule);
   }
-    .stack-title {
-    flex-direction: column-reverse;
-    align-items: flex-end;
-  }
-  .impact-grid,
-  .stack-grid {
+  .impact-grid {
     grid-template-columns: 1fr 1fr;
     row-gap: 28px;
   }
@@ -1917,7 +1843,7 @@ html:has(.lab) body {
   border: 0;
   background: none;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: inherit;
   cursor: pointer;
@@ -1946,7 +1872,7 @@ html:has(.lab) body {
 }
 .lab-menu li a span {
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   color: var(--lab-accent-ink);
 }
@@ -2078,8 +2004,8 @@ html:has(.lab) body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  transition: transform 1.6s cubic-bezier(0.16, 1, 0.3, 1);
-  transition-delay: calc(var(--i) * 90ms);
+  transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--i) * 40ms);
 }
 .odo-strip > span {
   height: 1em;
@@ -2191,7 +2117,7 @@ html:has(.lab) body {
 .palette-group {
   margin: 10px 12px 4px;
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
 }
@@ -2217,7 +2143,7 @@ html:has(.lab) body {
 .palette-hint {
   overflow: hidden;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   white-space: nowrap;
   text-overflow: ellipsis;
@@ -2236,7 +2162,7 @@ html:has(.lab) body {
   padding: 10px 20px;
   border-top: 1px solid var(--lab-rule);
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
 }
@@ -2529,7 +2455,7 @@ html:has(.lab) body {
 .doc-block-head h2 {
   margin: 0;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   font-weight: 400;
   text-transform: uppercase;
   color: var(--lab-mute);
@@ -2541,7 +2467,7 @@ html:has(.lab) body {
   border: 1px solid var(--lab-ink);
   border-radius: 999px;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   transition: background 0.2s, color 0.2s;
 }
@@ -2612,8 +2538,7 @@ html:has(.lab) body {
 }
 .doc-kv dt {
   font-family: var(--f-mono);
-  font-size: 11px;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--lab-mute);
   padding-top: 3px;
 }
@@ -2648,42 +2573,6 @@ html:has(.lab) body {
 .doc-kv--wide dt {
   padding-top: 4px;
 }
-.doc-scores {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 8px;
-  margin: 16px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.doc-scores li {
-  display: grid;
-  gap: 2px;
-}
-.doc-scores strong {
-  font-family: var(--f-cond);
-  font-size: clamp(40px, 4vw, 60px);
-  line-height: 0.9;
-}
-.doc-scores li[data-grade='good'] strong {
-  color: #12923f;
-}
-.doc-scores li[data-grade='mid'] strong {
-  color: var(--lab-accent-ink);
-}
-.doc-scores span {
-  font-family: var(--f-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  color: var(--lab-mute);
-}
-.doc-foot {
-  margin: 14px 0 0;
-  font-family: var(--f-mono);
-  font-size: 11px;
-  line-height: 1.5;
-  color: var(--lab-mute);
-}
 .doc-log {
   list-style: none;
   margin: 0;
@@ -2698,7 +2587,7 @@ html:has(.lab) body {
   justify-content: space-between;
   margin: 0 0 6px;
   font-family: var(--f-mono);
-  font-size: 11px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
 }
@@ -2799,8 +2688,7 @@ html[data-theme-switching]::view-transition-new(root) {
   border: 1px solid var(--lab-rule);
   border-radius: 999px;
   font-family: var(--f-mono);
-  font-size: 11px;
-  text-transform: uppercase;
+  font-size: 12px;
   transition: background 0.2s, color 0.2s, border-color 0.2s;
 }
 .cf-chip:hover:not(:disabled) {
@@ -2830,8 +2718,7 @@ html[data-theme-switching]::view-transition-new(root) {
 }
 .cf label > span {
   font-family: var(--f-mono);
-  font-size: 10px;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--lab-mute);
 }
 .cf input:not(.cf-trap),
@@ -2868,8 +2755,7 @@ html[data-theme-switching]::view-transition-new(root) {
 .cf-hint {
   margin: 0;
   font-family: var(--f-mono);
-  font-size: 11px;
-  text-transform: uppercase;
+  font-size: 12px;
   color: var(--lab-mute);
 }
 .contact-inline {
@@ -3037,7 +2923,7 @@ html[data-theme-switching]::view-transition-new(root) {
   gap: 10px;
   margin: 0 0 10px;
   font-family: var(--f-mono);
-  font-size: 10px;
+  font-size: 12px;
   text-transform: uppercase;
   color: var(--lab-mute);
 }

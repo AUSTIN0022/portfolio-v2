@@ -34,8 +34,3 @@ CONTACT_FROM="Portfolio <hi@yourdomain>"    # optional; default onboarding@resen
 ```
 
 Each send carries an `Idempotency-Key`; a retry of a delivered message is replayed, not re-sent.
-
-## Measuring
-
-Lighthouse scores on `/status` and `/colophon` are dated, not live. Re-measure with
-`npx lighthouse@13.5.0 http://localhost:3002/ --output=json` against a production build, then update `LIGHTHOUSE` in `src/content/site.ts`.

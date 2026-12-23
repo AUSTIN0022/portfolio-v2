@@ -1,7 +1,5 @@
 /**
  * Facts about the site itself, shared by /status and /colophon.
- * LIGHTHOUSE is a dated measurement, not a live feed: re-run it (see
- * README) and update the numbers when the page changes.
  */
 
 /** Where this deployment lives; update when v2 replaces v1 on the main domain. */
@@ -11,17 +9,6 @@ export const BUILD = {
   version: process.env.NEXT_PUBLIC_VERSION || '2.x',
   commit: process.env.NEXT_PUBLIC_COMMIT || 'local',
   builtAt: process.env.NEXT_PUBLIC_BUILT_AT || '',
-}
-
-export const LIGHTHOUSE = {
-  measured: 'measured 2026-10-18',
-  target: 'Home page · local production build · mobile emulation',
-  scores: [
-    { k: 'Performance', v: 89 },
-    { k: 'Accessibility', v: 97 },
-    { k: 'Best practices', v: 100 },
-    { k: 'SEO', v: 63 },
-  ] as { k: string; v: number }[],
 }
 
 export const STACK = [
@@ -50,7 +37,8 @@ export const CHANGELOG = [
       'Each project has a page colour, carried from its spread to its case study. The bar takes the colour of the page under it.',
       'Sections are as tall as their content again, and headings settle in half the time.',
       'The command menu, the phone menu and the receipt close as smoothly as they open. There is a visible button for the command menu.',
-      'Dark mode: black brand marks are drawn in ink, so they can be seen.',
+      'The toolkit is set as plain type, without logos. Small labels are larger, and the bar is solid.',
+      'The printer sits beside the fields it sends. /status shows only what is live or stamped by the build.',
     ],
   },
   {

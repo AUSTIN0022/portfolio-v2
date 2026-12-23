@@ -1,3 +1,4 @@
+import { nowData } from '@/content/now'
 import { ImageResponse } from 'next/og'
 import type { Metadata } from 'next'
 import { PROJECTS, type LabProject } from '@/content/lab'
@@ -149,7 +150,7 @@ export async function homeCard() {
             </span>
             <div style={{ display: 'flex', alignItems: 'center', marginTop: 30, fontFamily: 'JetBrains Mono', fontSize: 18, textTransform: 'uppercase' }}>
               <div style={{ width: 12, height: 12, borderRadius: 12, background: '#22b45e', marginRight: 12 }} />
-              Open to SDE-1 full-stack &amp; backend roles
+              {nowData.open}
             </div>
           </div>
           <StackMark hi="edge" scale={0.92} />

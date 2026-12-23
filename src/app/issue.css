@@ -48,7 +48,7 @@
   box-sizing: border-box;
   height: var(--bar-h);
   padding-block: 0;
-  background: color-mix(in srgb, var(--lab-paper) 88%, transparent);
+  background: var(--lab-paper);
   transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
 }
 .lab-bar-nav a {
@@ -500,13 +500,58 @@
 .exp .exp-k {
   font-size: clamp(24px, 2vw, 34px);
 }
-.stack .screen-head {
-  align-items: center;
+/* ── Toolkit: an index, set like one ──────────────────────── */
+.tools {
+  margin: 0;
 }
-.stack-title {
-  flex-direction: row-reverse;
-  justify-content: space-between;
-  width: 100%;
+.tools > div {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 3fr);
+  gap: 4px 32px;
+  align-items: baseline;
+  padding: clamp(14px, 1.5vw, 24px) 0;
+  border-top: 1px solid var(--lab-rule);
+}
+.tools > div:first-child {
+  border-top-color: var(--lab-ink);
+}
+.tools dt {
+  font-size: 16px;
+  color: var(--lab-mute);
+}
+.tools dd {
+  margin: 0;
+  font-family: var(--f-serif);
+  font-size: clamp(25px, 2.7vw, 44px);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  text-wrap: pretty;
+}
+
+/* ── Contact: the printer sits beside the fields it sends ─── */
+@media (min-width: 901px) {
+  .screen.contact {
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 1fr);
+    grid-template-rows: auto auto 1fr;
+    row-gap: 0;
+    align-content: start;
+    padding-top: clamp(32px, 5svh, 56px);
+  }
+  .contact-copy {
+    display: contents;
+  }
+  .contact-copy > * {
+    grid-column: 1;
+  }
+  .cf {
+    max-width: none;
+  }
+  .rc {
+    grid-column: 2;
+    grid-row: 2 / -1;
+    width: min(100%, 400px);
+    margin-top: 8px;
+  }
 }
 
 /* ── Pop-ups: open, close and change their mind smoothly ──── */
@@ -608,7 +653,6 @@
     height: var(--face);
     margin: 0;
     overflow: clip;
-    overflow: clip;
   }
   .cover-sur {
     inset: calc(11vw + var(--face) * 0.8) 0 auto;
@@ -659,8 +703,8 @@
   .exp .exp-job li {
     grid-template-columns: 1fr;
   }
-  .stack-used {
-    display: none;
+  .tools > div {
+    grid-template-columns: minmax(0, 1fr);
   }
   .lab {
     --bar-h: 56px;

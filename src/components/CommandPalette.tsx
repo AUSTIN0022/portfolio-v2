@@ -8,11 +8,11 @@ import { settleNext } from './LiquidText'
 type Item = { group: string; label: string; hint: string; href?: string; external?: boolean; copy?: boolean; theme?: boolean; id?: string }
 
 const ITEMS: Item[] = [
-  { group: 'Go to', label: 'Front page', hint: '/', href: '/' },
-  { group: 'Go to', label: 'About', hint: '01', href: '/#about' },
-  { group: 'Go to', label: 'Work', hint: '02', href: '/#work' },
-  { group: 'Go to', label: 'Experience', hint: '03', href: '/#experience' },
-  { group: 'Go to', label: 'Contact', hint: '04', href: '/#contact' },
+  { group: 'Go to', label: 'Front page', hint: 'the cover', href: '/' },
+  { group: 'Go to', label: 'Work', hint: 'three case studies', href: '/#work' },
+  { group: 'Go to', label: 'About', hint: 'and how I build', href: '/#about' },
+  { group: 'Go to', label: 'Experience', hint: 'and education', href: '/#experience' },
+  { group: 'Go to', label: 'Contact', hint: 'send a request', href: '/#contact' },
   ...PROJECTS.filter((p) => p.href?.startsWith('/')).map((p) => ({
     group: 'Case studies',
     label: p.name,

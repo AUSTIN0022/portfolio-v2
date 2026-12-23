@@ -7,7 +7,7 @@ import { SystemJourney } from './SystemJourney'
 import { FieldNotes, type FieldNote } from './FieldNotes'
 import { Decisions } from './Decisions'
 import { LabBar, LabFooter } from './Chrome'
-import { PROJECTS, type LabProject } from '@/content/lab'
+import { PROJECTS, TONE, type LabProject } from '@/content/lab'
 import type { Journey } from '@/content/journeys'
 import type { Decision } from '@/content/decisions'
 
@@ -45,14 +45,13 @@ export function CasePage({
 
   return (
     <main className="lab">
-      <LabBar />
+      <LabBar tone={TONE[p.id]} />
 
-      <section className="case-cover">
+      <section className={`case-cover tone-${TONE[p.id]}`} data-tone={TONE[p.id]}>
         <Link href="/#work" className="case-back">
           ← All work
         </Link>
         <p className="work-meta">
-          <span>Case study {p.n}</span>
           <span>{p.kind}</span>
           {p.years && <span>{p.years}</span>}
         </p>
@@ -63,8 +62,8 @@ export function CasePage({
             as="h1"
             trigger="load"
             delay={100}
-            stagger={55}
-            duration={1500}
+            stagger={35}
+            duration={1100}
             className="case-name"
             // Fit the full name on one line: Geist Black runs ~0.66em per capital at this tracking.
             style={{ fontSize: `clamp(28px, ${Math.min(19, 88 / (p.name.length * 0.66)).toFixed(2)}vw, 320px)` }}
@@ -102,7 +101,7 @@ export function CasePage({
 
       <FieldNotes notes={notes} label={p.name} />
 
-      <section id="journey" className="feature-open">
+      <section id="journey" className="feature-open" data-tone="dark">
         <span className="lab-kicker lab-kicker--dark">The architecture</span>
         <LiquidText text={opener.title} as="h2" className="feature-h" />
         <p className="feature-dek">{opener.dek}</p>
@@ -122,7 +121,7 @@ export function CasePage({
         <Decisions items={decisions} name={id} />
       </section>
 
-      <section className="lab-section case-next">
+      <section className={`lab-section case-next tone-${TONE[nx.id]}`} data-tone={TONE[nx.id]}>
         <span className="lab-kicker">Next case study</span>
         {nextExternal ? (
           <a href={nx.href!} target="_blank" rel="noopener noreferrer" className="case-next-link">

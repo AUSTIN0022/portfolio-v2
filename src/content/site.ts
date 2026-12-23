@@ -34,13 +34,25 @@ export const STACK = [
 ] as const
 
 export const TYPE = [
-  ['Geist', 'Display — the AUSTIN mast'],
+  ['Geist', 'Display — the AUSTIN cover'],
   ['Barlow Condensed', 'Case-study titles'],
   ['Instrument Serif', 'Voice — italics and decks'],
   ['JetBrains Mono', 'Labels, receipts, anything that is a system speaking'],
 ] as const
 
 export const CHANGELOG = [
+  {
+    v: '2.6.0',
+    d: '2026-12-24',
+    t: 'A front cover',
+    n: [
+      'The front page is a magazine cover: the name behind the portrait, the surname in front, cover lines that open the case studies.',
+      'Each project has a page colour, carried from its spread to its case study. The bar takes the colour of the page under it.',
+      'Sections are as tall as their content again, and headings settle in half the time.',
+      'The command menu, the phone menu and the receipt close as smoothly as they open. There is a visible button for the command menu.',
+      'Dark mode: black brand marks are drawn in ink, so they can be seen.',
+    ],
+  },
   {
     v: '2.5.0',
     d: '2026-10-19',

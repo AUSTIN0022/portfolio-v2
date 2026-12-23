@@ -24,7 +24,6 @@ export function Toolkit() {
   return (
     <section className="screen stack" aria-labelledby="stack-h">
       <header className="screen-head">
-        <span className="lab-kicker">Capabilities</span>
         <div className="stack-title">
           <span className="seg seg--sm" role="group" aria-label="Logo colours">
             {(['colour', 'ink'] as const).map((m) => (

@@ -229,7 +229,7 @@ export function VoxelCard() {
         <canvas ref={canvasRef} className="voxel-halftone" aria-hidden />
         <span className="voxel-glare" aria-hidden />
       </div>
-      <figcaption>Fig. 5 — The author, in voxels and halftone. Hover or tap to develop the print.</figcaption>
+      <figcaption>Hover or tap to develop the print.</figcaption>
     </figure>
   )
 }

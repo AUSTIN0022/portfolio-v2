@@ -72,6 +72,13 @@ export type LabProject = {
   repo?: string
 }
 
+/** Each project's page colour, on the front page and on its case-study cover. */
+export const TONE: Record<LabProject['id'], 'blue' | 'signal' | 'butter'> = {
+  quizbuzz: 'blue',
+  prsentinel: 'signal',
+  smartformflow: 'butter',
+}
+
 export const PROJECTS: LabProject[] = [
   {
     id: 'quizbuzz',
@@ -159,7 +166,7 @@ export const PRINCIPLES = [
 
 export type Tool = { name: string; icon: IconType; color: string | null }
 
-// color: the mark's official brand colour (Simple Icons); null = a concept, drawn in ink.
+// color: the mark's official brand colour (Simple Icons); null = a concept or a black mark, drawn in ink so it survives dark mode.
 export const STACK: { group: string; items: Tool[] }[] = [
   {
     group: 'Languages',
@@ -173,9 +180,9 @@ export const STACK: { group: string; items: Tool[] }[] = [
     group: 'Backend',
     items: [
       { name: 'Node.js', icon: SiNodedotjs, color: '#5FA04E' },
-      { name: 'Express', icon: SiExpress, color: '#000000' },
+      { name: 'Express', icon: SiExpress, color: null },
       { name: 'REST APIs', icon: LuBraces, color: null },
-      { name: 'Socket.IO', icon: SiSocketdotio, color: '#010101' },
+      { name: 'Socket.IO', icon: SiSocketdotio, color: null },
       { name: 'Zod', icon: SiZod, color: '#3E67B1' },
     ],
   },
@@ -183,7 +190,7 @@ export const STACK: { group: string; items: Tool[] }[] = [
     group: 'Data',
     items: [
       { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
-      { name: 'Prisma', icon: SiPrisma, color: '#2D3748' },
+      { name: 'Prisma', icon: SiPrisma, color: null },
       { name: 'Redis', icon: SiRedis, color: '#FF4438' },
     ],
   },
@@ -219,7 +226,7 @@ export const STACK: { group: string; items: Tool[] }[] = [
   {
     group: 'Frontend',
     items: [
-      { name: 'Next.js', icon: SiNextdotjs, color: '#000000' },
+      { name: 'Next.js', icon: SiNextdotjs, color: null },
       { name: 'React', icon: SiReact, color: '#61DAFB' },
       { name: 'Tailwind CSS', icon: SiTailwindcss, color: '#06B6D4' },
       { name: 'Framer Motion', icon: SiFramer, color: '#0055FF' },

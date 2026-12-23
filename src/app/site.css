@@ -101,49 +101,6 @@ html:has(.lab) body {
 }
 
 /* ── Cover ────────────────────────────────────────────────── */
-.screen.cover {
-  /* Name at the top, then a small, fixed gap — no stretched space between. */
-  justify-content: flex-start;
-  padding-top: clamp(16px, 3.5svh, 40px);
-}
-.cover-mast {
-  position: relative;
-  /* Hug the name, so "Makasare" anchors to its end at any size. */
-  width: fit-content;
-  line-height: 0.78;
-}
-.cover-name {
-  margin: 0;
-  font-family: var(--f-display);
-  font-weight: 900;
-  font-size: clamp(72px, min(25.5vw, 50svh), 420px);
-  letter-spacing: -0.06em;
-  line-height: 0.78;
-  margin-left: -0.04em;
-}
-.cover-serif {
-  position: absolute;
-  /* Right edge on the name's right edge, overlapping the "IN". */
-  right: -0.25em;
-  bottom: -0.12em;
-  white-space: nowrap;
-  font-family: var(--f-serif);
-  font-style: italic;
-  font-size: clamp(34px, min(8.4vw, 10.5svh), 150px);
-  line-height: 1;
-  color: var(--lab-accent-display);
-  letter-spacing: -0.02em;
-  opacity: 0;
-  animation: lab-rise 1.1s var(--ease-out) 1.1s forwards;
-}
-
-.cover-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.5fr) minmax(260px, 1fr);
-  gap: clamp(28px, 6vw, 120px);
-  align-items: end;
-  margin-top: clamp(16px, 3svh, 36px);
-}
 .cover-intro {
   margin: 0;
   max-width: 28ch;
@@ -152,7 +109,7 @@ html:has(.lab) body {
   line-height: 1.04;
   letter-spacing: -0.015em;
   opacity: 0;
-  animation: lab-rise 1.1s var(--ease-out) 1.15s forwards;
+  animation: lab-rise 0.8s var(--ease-out) 0.3s forwards;
 }
 .cover-intro em {
   color: var(--lab-accent-display);
@@ -163,7 +120,7 @@ html:has(.lab) body {
   align-items: flex-start;
   gap: 22px;
   opacity: 0;
-  animation: lab-rise 1s var(--ease-out) 1.35s forwards;
+  animation: lab-rise 0.8s var(--ease-out) 0.42s forwards;
 }
 .cover-meta dl {
   display: grid;
@@ -195,15 +152,6 @@ html:has(.lab) body {
 .lab-dek em {
   font-family: var(--f-serif);
   font-size: 1.18em;
-}
-.cover-status {
-  margin: 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-family: var(--f-mono);
-  font-size: 11px;
-  text-transform: uppercase;
 }
 .cover-dot {
   width: 7px;
@@ -252,46 +200,6 @@ html:has(.lab) body {
 }
 
 /* ── Impact strip ─────────────────────────────────────────── */
-.impact {
-  padding: clamp(40px, 5vw, 72px) var(--lab-gutter);
-  background: var(--lab-ink);
-  color: var(--lab-paper);
-}
-.impact .lab-kicker {
-  color: #8d8a84;
-}
-.impact-grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin: 22px 0 0;
-}
-.impact-grid > div {
-  padding: 4px clamp(14px, 2vw, 28px) 0;
-  border-left: 1px solid rgba(241, 239, 233, 0.16);
-}
-.impact-grid > div:first-child {
-  padding-left: 0;
-  border-left: 0;
-}
-.impact-grid dt {
-  font-family: var(--f-cond);
-  font-weight: 700;
-  font-size: clamp(56px, 6.4vw, 104px);
-  line-height: 0.85;
-  letter-spacing: -0.02em;
-}
-.impact-grid > div:first-child dt {
-  color: var(--lab-accent);
-}
-.impact-grid dd {
-  margin: 14px 0 0;
-  max-width: 26ch;
-  font-family: var(--f-serif);
-  font-size: clamp(18px, 1.5vw, 22px);
-  line-height: 1.2;
-  color: #cfccc5;
-}
-
 /* ── Shared section scaffolding ───────────────────────────── */
 .lab-section {
   padding: clamp(72px, 11vw, 168px) var(--lab-gutter);
@@ -329,13 +237,6 @@ html:has(.lab) body {
   line-height: 1.15;
   letter-spacing: -0.01em;
 }
-.lab-body {
-  margin: 28px 0 0;
-  max-width: 58ch;
-  font-size: 16px;
-  line-height: 1.6;
-  color: color-mix(in srgb, var(--lab-ink) 82%, transparent);
-}
 .lab-dropcap::first-letter {
   float: left;
   font-family: var(--f-serif);
@@ -348,7 +249,7 @@ html:has(.lab) body {
 /* A section that is exactly one viewport tall below the nav bar, with its
    content composed to fit there (down to ~1470 × 650 on a 13" laptop). */
 .lab {
-  --bar-h: 40px;
+  --bar-h: 48px;
 }
 .screen {
   display: flex;
@@ -365,10 +266,6 @@ html:has(.lab) body {
   gap: 24px;
   margin-bottom: clamp(16px, 3.5svh, 40px);
 }
-.screen-kicker {
-  margin-bottom: clamp(14px, 3svh, 32px);
-}
-
 /* Hairline figures, inked for paper. */
 .lab {
   --hairline-plate: #f1efe9;
@@ -423,88 +320,13 @@ html:has(.lab) body {
   transition: color 0.25s, gap 0.4s var(--ease-out);
 }
 
-/* The landing's three-up grid. */
-.work-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 0;
-  padding: 0;
-  list-style: none;
-  border-top: 1px solid var(--lab-ink);
-}
 .work-card + .work-card {
   border-left: 1px solid var(--lab-rule);
-}
-.work-card-link {
-  display: flex;
-  flex-direction: column;
-  gap: clamp(8px, 1.6svh, 14px);
-  height: 100%;
-  padding: clamp(14px, 2.4svh, 24px) clamp(16px, 1.8vw, 28px) 0;
-}
-.work-card:first-child .work-card-link {
-  padding-left: 0;
-}
-.work-card:last-child .work-card-link {
-  padding-right: 0;
-}
-.work-card-fig {
-  margin: 0;
-  padding: 6px 10px 8px;
-  border: 1px solid var(--lab-rule);
-  border-radius: 4px;
-  transition: border-color 0.4s;
-}
-.work-card-fig .iso-svg {
-  width: auto;
-  max-width: 100%;
-  height: clamp(130px, 25svh, 250px);
-  margin-inline: auto;
-}
-.work-card-fig figcaption {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 4px;
-  font-family: var(--f-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  color: var(--lab-mute);
-}
-.work-card .work-title {
-  margin: 0;
-  font-family: var(--f-cond);
-  font-weight: 700;
-  font-size: clamp(32px, min(3.4vw, 6.5svh), 60px);
-  line-height: 0.88;
-  letter-spacing: -0.01em;
-  text-transform: uppercase;
-  transition: color 0.3s;
-}
-.work-card .work-summary {
-  margin: 0;
-  font-family: var(--f-serif);
-  font-size: clamp(16px, min(1.35vw, 2.7svh), 21px);
-  line-height: 1.22;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 .work-card .work-cta {
   align-self: flex-start;
   margin-top: auto;
 }
-.work-card-link:hover .work-card-fig {
-  border-color: var(--lab-ink);
-}
-.work-card-link:hover .work-title,
-.work-card-link:hover .work-cta {
-  color: var(--lab-accent);
-}
-.work-card-link:hover .work-cta {
-  gap: 14px;
-}
-
 /* ── Experience ───────────────────────────────────────────── */
 .exp-grid {
   display: grid;
@@ -620,12 +442,6 @@ html:has(.lab) body {
   gap: 12px;
   padding: clamp(8px, 1.7svh, 16px) 0;
   border-bottom: 1px solid var(--lab-rule);
-}
-.principles-n {
-  font-family: var(--f-mono);
-  font-size: 11px;
-  color: var(--lab-accent-ink);
-  padding-top: 4px;
 }
 .principles h3 {
   margin: 0;
@@ -1303,14 +1119,14 @@ html:has(.lab) body {
 .sj-node-label {
   fill: #f1efe9;
   font-family: var(--f-mono);
-  font-size: 13px;
-  letter-spacing: 0.04em;
+  font-size: 16px;
+  letter-spacing: 0.02em;
   text-transform: uppercase;
 }
 .sj-node-sub {
-  fill: #7f7c76;
+  fill: #a19d95;
   font-family: var(--f-sans);
-  font-size: 12px;
+  font-size: 14px;
 }
 .sj-hub {
   fill: #2a2926;
@@ -1933,10 +1749,7 @@ html:has(.lab) body {
     border-left: 0;
     border-top: 1px solid var(--lab-rule);
   }
-  .work-card .work-card-link {
-    padding: 20px 0;
-  }
-  .stack-title {
+    .stack-title {
     flex-direction: column-reverse;
     align-items: flex-end;
   }
@@ -1945,11 +1758,7 @@ html:has(.lab) body {
     grid-template-columns: 1fr 1fr;
     row-gap: 28px;
   }
-  .impact-grid > div:nth-child(3) {
-    padding-left: 0;
-    border-left: 0;
-  }
-  .exp-job li {
+    .exp-job li {
     grid-template-columns: 1fr;
     gap: 6px;
   }
@@ -2150,68 +1959,12 @@ html:has(.lab) body {
   text-transform: uppercase;
 }
 
-/* ── Cover rail: anchors the bottom of the first screen ───── */
-.cover-rail {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 24px;
-  margin-top: auto;
-  padding-top: clamp(16px, 3svh, 28px);
-  font-family: var(--f-mono);
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  text-transform: uppercase;
-  color: var(--lab-mute);
-  opacity: 0;
-  animation: lab-rise 1s var(--ease-out) 1.6s forwards;
-}
-.cover-scroll {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  transition: color 0.2s;
-}
-.cover-scroll-line {
-  position: relative;
-  width: 48px;
-  height: 1px;
-  overflow: hidden;
-  background: var(--lab-rule);
-}
-.cover-scroll-line::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: var(--lab-ink);
-  transform: translateX(-100%);
-  animation: rail-run 2.4s var(--ease-out) 2.4s infinite;
-}
 @keyframes rail-run {
   60%,
   100% {
     transform: translateX(100%);
   }
 }
-.cover-now {
-  text-align: right;
-  transition: color 0.2s;
-}
-.cover-now .cover-dot {
-  display: inline-block;
-  margin-right: 8px;
-  vertical-align: 1px;
-}
-.cover-now strong {
-  font-weight: 400;
-  color: var(--lab-ink);
-}
-.cover-scroll:hover,
-.cover-now:hover,
-.cover-now:hover strong {
-  color: var(--lab-accent);
-}
-
 /* ── 404 ──────────────────────────────────────────────────── */
 .screen.nf {
   justify-content: center;
@@ -2340,10 +2093,6 @@ html:has(.lab) body {
   transform: translateY(calc((var(--to) - 10) * -1em));
   transition: none;
 }
-.impact-grid dt {
-  line-height: 1;
-}
-
 /* ── Scroll-reveal paragraph ──────────────────────────────── */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
@@ -2399,9 +2148,6 @@ html:has(.lab) body {
   color: var(--lab-ink);
   box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.45);
   overflow: hidden;
-}
-.palette[open] {
-  animation: palette-in 0.28s var(--ease-out);
 }
 @keyframes palette-in {
   from {
@@ -2719,23 +2465,10 @@ html:has(.lab) body {
   .lab-bar-right > a {
     display: none;
   }
-  .cover-scroll {
-    display: none;
-  }
-  .cover-now {
-    text-align: left;
-  }
-}
+    }
 
 @media (prefers-reduced-motion: reduce) {
-  .cover-rail {
-    animation: none;
-    opacity: 1;
-  }
-  .cover-scroll-line::after {
-    animation: none;
-  }
-  ::view-transition-group(*),
+      ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
     animation: none !important;

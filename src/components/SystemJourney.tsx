@@ -177,9 +177,9 @@ export function SystemJourney({ journey }: { journey: Journey }) {
       cur.s += (target.s - cur.s) * k
 
       const wide = W > 900
-      const fit = Math.min(W / 1440, H / 900) * (wide ? 1 : 1.6)
+      const fit = Math.min(W / 1440, H / 900) * (wide ? 0.84 : 1.42)
       const S = cur.s * fit
-      const cx = wide ? W * 0.64 : W * 0.5
+      const cx = wide ? W * 0.68 : W * 0.5
       const cy = wide ? H * 0.5 : H * 0.36
       cam.setAttribute('transform', `translate(${cx} ${cy}) scale(${S}) translate(${-cur.x} ${-cur.y})`)
 
@@ -234,7 +234,9 @@ export function SystemJourney({ journey }: { journey: Journey }) {
         put(packet.children[0], { x1: tail.x, y1: tail.y, x2: head.x, y2: head.y })
         put(packet.children[1], { cx: head.x, cy: head.y })
         put(packet.children[2], { cx: head.x, cy: head.y })
-        const sx = cx + (head.x - cur.x) * S
+        // Keep the whole chip on screen, even when its node is near the edge.
+        const half = chip.offsetWidth / 2 + 12
+        const sx = clamp(cx + (head.x - cur.x) * S, half, W - half)
         const sy = cy + (head.y - cur.y) * S
         chip.style.transform = `translate(${sx}px, ${sy - 40}px) translateX(-50%)`
       }
@@ -271,7 +273,7 @@ export function SystemJourney({ journey }: { journey: Journey }) {
   let offset = 0
 
   return (
-    <section ref={sectionRef} className="sj" style={{ height: `${(N + 2) * 100}vh` }} aria-label={`${journey.name} architecture journey`}>
+    <section ref={sectionRef} className="sj" data-tone="dark" style={{ height: `${(N + 2) * 100}vh` }} aria-label={`${journey.name} architecture journey`}>
       <div ref={stageRef} className="sj-stage">
         <div className="sj-grid" aria-hidden />
         <svg ref={svgRef} className="sj-svg" aria-hidden>

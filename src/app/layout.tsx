@@ -3,6 +3,7 @@ import { Barlow_Condensed, Geist, Instrument_Serif, Inter, JetBrains_Mono } from
 import { SmoothScroll } from '@/components/SmoothScroll'
 import './globals.css'
 import './site.css'
+import './issue.css'
 
 // Variable names match v1's layout so the type system (site.css) reads the same tokens.
 const cond = Barlow_Condensed({ weight: '700', subsets: ['latin'], variable: '--font-suisseintlcond-fallback', display: 'swap' })
